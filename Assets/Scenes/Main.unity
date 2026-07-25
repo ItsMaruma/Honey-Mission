@@ -810,6 +810,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   swarmCount: 15
   activeSwarm: []
+--- !u!1 &714366426 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1357137115591269740, guid: 080545260cc2d494eb9353272a20594d, type: 3}
+  m_PrefabInstance: {fileID: 3657892421540426734}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &714366430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 714366426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4dca9129bdde68747ae6b016e5488abc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shootForce: 15
+  fireRate: 0.15
 --- !u!1 &759563446
 GameObject:
   m_ObjectHideFlags: 0
@@ -1459,6 +1478,46 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &2072016444 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2394021282383419285, guid: 573fcf0829d8f8146aa6a23a0014d0ff, type: 3}
+  m_PrefabInstance: {fileID: 8210811467636114104}
+  m_PrefabAsset: {fileID: 0}
+--- !u!58 &2072016450
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2072016444}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  serializedVersion: 2
+  m_Radius: 0.5
 --- !u!1001 &3657892421540426734
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1522,7 +1581,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1357137115591269740, guid: 080545260cc2d494eb9353272a20594d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 714366430}
   m_SourcePrefab: {fileID: 100100000, guid: 080545260cc2d494eb9353272a20594d, type: 3}
 --- !u!1001 &8210811467636114104
 PrefabInstance:
@@ -1532,9 +1594,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2142764962456179675, guid: 573fcf0829d8f8146aa6a23a0014d0ff, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2394021282383419285, guid: 573fcf0829d8f8146aa6a23a0014d0ff, type: 3}
       propertyPath: m_Name
       value: Bee
+      objectReference: {fileID: 0}
+    - target: {fileID: 2472142067892120267, guid: 573fcf0829d8f8146aa6a23a0014d0ff, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2472142067892120267, guid: 573fcf0829d8f8146aa6a23a0014d0ff, type: 3}
+      propertyPath: shootForce
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 4932893511560348519, guid: 573fcf0829d8f8146aa6a23a0014d0ff, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9073191584799526123, guid: 573fcf0829d8f8146aa6a23a0014d0ff, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1579,17 +1657,20 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2394021282383419285, guid: 573fcf0829d8f8146aa6a23a0014d0ff, type: 3}
+      insertIndex: 2
+      addedObject: {fileID: 2072016450}
   m_SourcePrefab: {fileID: 100100000, guid: 573fcf0829d8f8146aa6a23a0014d0ff, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 519420032}
+  - {fileID: 62736508}
+  - {fileID: 1376840829}
   - {fileID: 1676442366}
   - {fileID: 3657892421540426734}
   - {fileID: 8210811467636114104}
   - {fileID: 759563447}
   - {fileID: 699801147}
-  - {fileID: 62736508}
-  - {fileID: 1376840829}

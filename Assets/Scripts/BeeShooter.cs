@@ -5,8 +5,10 @@ public class BeeShooter : MonoBehaviour
 {
     [Header("Настройки Стрельбы")]
     [SerializeField] private float shootForce = 15f;
+    [SerializeField] private float fireRate = 0.15f; // Задержка между выстрелами
 
     private List<GameObject> activeSwarm;
+    private float nextFireTime = 0f;
 
     private void Start()
     {
@@ -15,9 +17,9 @@ public class BeeShooter : MonoBehaviour
 
     private void Update()
     {
-        // Выстрел по нажатию ЛКМ
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0) && Time.time >= nextFireTime)
         {
+            nextFireTime = Time.time + fireRate;
             ShootBee();
         }
     }
