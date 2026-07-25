@@ -7,6 +7,8 @@ public class FollowBee : MonoBehaviour
     public float followSpeed = 5f;
     public Vector2 offset;
 
+    private Rigidbody2D rb;
+
     [Header("Настройки хаотичности роя")]
     [Tooltip("Как часто пчела меняет направление внутри роя (в секундах)")]
     [SerializeField] private float changeOffsetInterval = 0.3f;
@@ -15,15 +17,19 @@ public class FollowBee : MonoBehaviour
 
     private void Start()
     {
+        rb = GetComponent<Rigidbody2D>();
         StartCoroutine(RandomOffsetRoutine());
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
         if (target == null) return;
 
         Vector3 targetPosition = target.position + (Vector3)offset;
-        transform.position = Vector3.Lerp(transform.position, targetPosition, Time.deltaTime * followSpeed);
+        Vector2 newPos = Vector2.Lerp(rb.position, targetPosition, Time.fixedDeltaTime * followSpeed);
+        
+        // MovePosition учитывает коллизии и не дает объекту телепортироваться сквозь стены
+        rb.MovePosition(newPos); 
     }
 
     private IEnumerator RandomOffsetRoutine()
