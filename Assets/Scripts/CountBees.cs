@@ -7,7 +7,11 @@ public class CountBees : MonoBehaviour
     void Start()
     {
         textCount = GetComponentInChildren<TextMeshProUGUI>();
-        UpdateBeeCount(SpawnSwarmOfBees.Instance.swarmCount); // Инициализация текста при старте
+    }
+
+    void Update()
+    {
+        UpdateBeeCount(BeeData.Instance.swarmCount);
     }
 
     public void UpdateBeeCount(int count)

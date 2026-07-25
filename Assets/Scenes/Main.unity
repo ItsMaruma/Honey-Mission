@@ -747,6 +747,7 @@ GameObject:
   - component: {fileID: 699801147}
   - component: {fileID: 699801146}
   - component: {fileID: 699801145}
+  - component: {fileID: 699801148}
   m_Layer: 0
   m_Name: Game Manager
   m_TagString: Untagged
@@ -766,7 +767,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ae37515d59732f4c96413a4e91235b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  swarmCount: 10
   minionBeePrefab: {fileID: 2394021282383419285, guid: 573fcf0829d8f8146aa6a23a0014d0ff, type: 3}
   followSpeed: 6
 --- !u!114 &699801146
@@ -796,6 +796,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &699801148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 699801144}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23d13b5934c31844c8d48a9976604cf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  swarmCount: 15
+  activeSwarm: []
 --- !u!1 &759563446
 GameObject:
   m_ObjectHideFlags: 0
@@ -1521,10 +1535,6 @@ PrefabInstance:
     - target: {fileID: 2394021282383419285, guid: 573fcf0829d8f8146aa6a23a0014d0ff, type: 3}
       propertyPath: m_Name
       value: Bee
-      objectReference: {fileID: 0}
-    - target: {fileID: 2394021282383419285, guid: 573fcf0829d8f8146aa6a23a0014d0ff, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9073191584799526123, guid: 573fcf0829d8f8146aa6a23a0014d0ff, type: 3}
       propertyPath: m_LocalPosition.x

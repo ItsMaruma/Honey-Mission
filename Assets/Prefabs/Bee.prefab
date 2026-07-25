@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 9073191584799526123}
   - component: {fileID: 4932893511560348519}
   - component: {fileID: 7666346660787564586}
+  - component: {fileID: 2472142067892120267}
+  - component: {fileID: 2142764962456179675}
   m_Layer: 0
   m_Name: Bee
   m_TagString: Untagged
@@ -102,3 +104,30 @@ MonoBehaviour:
   offset: {x: 0, y: 0}
   changeOffsetInterval: 0.3
   jitterRadius: 0.5
+--- !u!114 &2472142067892120267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2394021282383419285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4dca9129bdde68747ae6b016e5488abc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shootForce: 15
+--- !u!114 &2142764962456179675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2394021282383419285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a6dfbfb741eb5d438522f5d8c939d25, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 15
+  explosionEffectPrefab: {fileID: 0}
