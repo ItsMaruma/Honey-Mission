@@ -1,0 +1,44 @@
+using UnityEngine;
+
+public class FlyingBeeController : MonoBehaviour
+{
+    [Header("Настройки Полёта")]
+    [Tooltip("Скорость набора скорости")]
+    [SerializeField] private float thrustForce = 50f; 
+    [Tooltip("Максимальная скорость полёта")]
+    [SerializeField] private float maxSpeed = 3f;
+    [Tooltip("Скорость замедления, когда кнопки не нажаты (от 0 до 1)")]
+    [Range(0f, 1f)]
+    [SerializeField] private float linearDrag = 0.95f; 
+
+    private Rigidbody2D rb;
+    private Vector2 moveInput;
+
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        
+        rb.gravityScale = 0f; // Выключаем гравитацию (мы же летим)
+        rb.drag = linearDrag; // Задаем воздушное сопротивление
+        rb.freezeRotation = true; // Запрещаем пчеле вращаться при ударах
+    }
+
+    private void Update()
+    {
+        moveInput.x = Input.GetAxisRaw("Horizontal");
+        moveInput.y = Input.GetAxisRaw("Vertical");
+    }
+
+    private void FixedUpdate()
+    {
+        if (moveInput != Vector2.zero)
+        {
+            rb.AddForce(moveInput.normalized * thrustForce);
+        }
+
+        if (rb.velocity.magnitude > maxSpeed)
+        {
+            rb.velocity = rb.velocity.normalized * maxSpeed;
+        }
+    }
+}
