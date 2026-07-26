@@ -7,26 +7,33 @@ public class BeeProjectile : MonoBehaviour
 
     private Vector2 flyDirection;
     private bool isLaunched = false;
+    private Vector3 startPosition;
+    private float maxFlyDistance; // Лимит, полученный от стрелка
 
-    public void Launch(Vector2 direction)
+    public void Launch(Vector2 direction, float distance)
     {
-        flyDirection = direction.normalized;
         isLaunched = true;
+        startPosition = transform.position; // Запоминаем старт
+        maxFlyDistance = distance;         // Запоминаем лимит
 
-        // Поворачиваем пчелу в сторону полёта
-        float angle = Mathf.Atan2(flyDirection.y, flyDirection.x) * Mathf.Rad2Deg;
+        // Поворот (твоя логика, всё ок)
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
-
-        // Уничтожаем через 3 секунды, если ни во что не врезалась
-        Destroy(gameObject, 3f);
     }
 
     private void Update()
     {
         if (!isLaunched) return;
 
-        // Летим прямо в заданную сторону
+        // Твоя логика полёта через Translate
         transform.Translate(Vector3.right * speed * Time.deltaTime);
+
+        // Проверяем, не улетели ли мы слишком далеко
+        float traveledDistance = Vector3.Distance(startPosition, transform.position);
+        if (traveledDistance >= maxFlyDistance)
+        {
+            OnImpact(); // Умираем от старости на пределе прицела
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -43,14 +50,12 @@ public class BeeProjectile : MonoBehaviour
     private void OnImpact()
     {
         if (!isLaunched) return;
+        isLaunched = false; // Чтобы не взорваться дважды за кадр
 
-        // Спавним эффект взрыва/смерти, если есть
         if (explosionEffectPrefab != null)
         {
             Instantiate(explosionEffectPrefab, transform.position, Quaternion.identity);
         }
-
-        // Камикадзе! Удаляем пчелу
         Destroy(gameObject);
     }
 }

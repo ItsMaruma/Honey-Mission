@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 3461407282600982204}
   - component: {fileID: 6897513923026030030}
   - component: {fileID: 7666346660787564586}
+  - component: {fileID: 5122033819874435336}
+  - component: {fileID: 2990334473824039116}
   m_Layer: 6
   m_Name: Bee
   m_TagString: Untagged
@@ -77,7 +79,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.60691816, g: 1, b: 0.6310932, a: 1}
+  m_Color: {r: 0.8739956, g: 1, b: 0.65723264, a: 0.6862745}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -166,3 +168,38 @@ MonoBehaviour:
   offset: {x: 0, y: 0}
   changeOffsetInterval: 0.3
   jitterRadius: 0.5
+--- !u!95 &5122033819874435336
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2394021282383419285}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: d954a76634d6c96479efa7d650fd1929, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2990334473824039116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2394021282383419285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ad797ce278ac9f4e8e069b0cbf01b80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animator: {fileID: 5122033819874435336}
+  spriteRenderer: {fileID: 4932893511560348519}

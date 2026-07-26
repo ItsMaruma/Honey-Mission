@@ -6,13 +6,16 @@ public class BeeShooter : MonoBehaviour
     [Header("Настройки Стрельбы")]
     [SerializeField] private float shootForce = 15f;
     [SerializeField] private float fireRate = 0.15f;
-    [SerializeField] private Transform shootPoint; // Твоя Main Bee
+    [SerializeField] private Transform shootPoint;
 
     [Header("Настройки Пунктирного Прицела")]
     [SerializeField] private GameObject dotPrefab; // Префаб маленькой белой точки
     [SerializeField] private int dotCount = 10; // Количество точек
     [SerializeField] private float dotSpacing = 0.3f; // Расстояние между точками
     [SerializeField] private float dotScale = 0.5f; // Размер точек
+
+    [SerializeField] private LayerMask wallLayer; // Выберите тут слой Wall в Инспекторе!
+    [SerializeField] private float maxShootDistance = 10f; // Макс. дальность (например, speed * lifetime пчелы)
 
     [SerializeField] private float startOffset = 0.5f;
 
@@ -73,20 +76,64 @@ public class BeeShooter : MonoBehaviour
 
     private void UpdateDotsTrajectory()
     {
-        Vector3 startPos = shootPoint != null ? shootPoint.position : transform.position;
+        // 1. Получаем стартовую позицию и ОБЯЗАТЕЛЬНО обнуляем Z
+        Vector3 rawStartPos = shootPoint != null ? shootPoint.position : transform.position;
+        Vector3 startPos = new Vector3(rawStartPos.x, rawStartPos.y, 0f); // 2D физике нужен Z=0
+
+        // 2. Получаем позицию мыши и тоже обнуляем Z
         Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         mouseWorldPos.z = 0f;
 
-        // Вычисляем чистое направление от игрока к мыши
+        // 3. Вычисляем направление
         Vector3 direction = (mouseWorldPos - startPos).normalized;
 
+        // 4. Временно отключаем коллайдер игрока, чтобы луч не врезался в нас самих
+        Collider2D myCollider = GetComponent<Collider2D>();
+        bool previousColliderState = false;
+        if (myCollider != null)
+        {
+            previousColliderState = myCollider.enabled;
+            myCollider.enabled = false; 
+        }
+
+        // 5. По умолчанию максимальная дистанция
+        float currentMaxDist = maxShootDistance;
+
+        // 6. Кидаем Raycast ТОЛЬКО по стенам
+        RaycastHit2D hit = Physics2D.Raycast(startPos, direction, maxShootDistance, wallLayer);
+
+        // Включаем коллайдер обратно, физика посчитана
+        if (myCollider != null) myCollider.enabled = previousColliderState;
+
+        // 7. Если врезались — ограничиваем дистанцию
+        if (hit.collider != null)
+        {
+            currentMaxDist = hit.distance;
+        }
+
+        // 8. Расставляем точки
         for (int i = 0; i < dotCount; i++)
         {
-            // Добавляем startOffset, чтобы первая точка не лепилась к центру
-            Vector3 dotPosition = startPos + direction * (startOffset + (i * dotSpacing));
-            dotsList[i].transform.position = dotPosition;
-            
-            float fadeScale = dotScale * (1f - ((float)i / dotCount) * 0.5f);
+            // Расстояние для текущей точки
+            float currentDotDist = startOffset + (i * dotSpacing);
+
+            // Если точка выходит за пределы (стены или макс. дальности) — скрываем
+            if (currentDotDist > currentMaxDist)
+            {
+                dotsList[i].SetActive(false);
+                continue;
+            }
+
+            // Вычисляем мировую позицию точки с Z=0
+            Vector3 rawDotPos = startPos + direction * currentDotDist;
+            Vector3 finalDotPos = new Vector3(rawDotPos.x, rawDotPos.y, 0f);
+
+            // Задаем позицию ( dotsList[i] дочерний, но transform.position это мировые координаты, так что ок)
+            dotsList[i].transform.position = finalDotPos;
+
+            // Затухание размера ( fadeScale )
+            float fadeProgress = (float)i / dotCount;
+            float fadeScale = dotScale * (1f - fadeProgress * 0.5f);
             dotsList[i].transform.localScale = Vector3.one * fadeScale;
 
             dotsList[i].SetActive(true);
@@ -131,7 +178,7 @@ public class BeeShooter : MonoBehaviour
         BeeProjectile projectile = beeToShoot.GetComponent<BeeProjectile>();
         if (projectile == null) projectile = beeToShoot.AddComponent<BeeProjectile>();
 
-        projectile.Launch(launchDirection);
+        projectile.Launch(launchDirection, maxShootDistance);
 
         activeSwarm.RemoveAt(lastIndex);
         BeeData.Instance.swarmCount--;

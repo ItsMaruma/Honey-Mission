@@ -11,14 +11,18 @@ public class FlyingBeeController : MonoBehaviour
     [Range(0f, 1f)]
     [SerializeField] private float linearDrag = 0.95f; 
 
+    [SerializeField] private PlayerAnimation playerAnim;
+
     private Rigidbody2D rb;
     private Vector2 moveInput;
+
+    private PlayerDirection currentDirection = PlayerDirection.Right;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         
-        rb.gravityScale = 0f; // Выключаем гравитацию (мы же летим)
+        rb.gravityScale = 0f; // Выключаем гравитацию
         rb.drag = linearDrag; // Задаем воздушное сопротивление
         rb.freezeRotation = true; // Запрещаем пчеле вращаться при ударах
     }
@@ -27,6 +31,8 @@ public class FlyingBeeController : MonoBehaviour
     {
         moveInput.x = Input.GetAxisRaw("Horizontal");
         moveInput.y = Input.GetAxisRaw("Vertical");
+
+        UpdateAnimationState();
     }
 
     private void FixedUpdate()
@@ -39,6 +45,21 @@ public class FlyingBeeController : MonoBehaviour
         if (rb.velocity.magnitude > maxSpeed)
         {
             rb.velocity = rb.velocity.normalized * maxSpeed;
+        }
+    }
+
+    private void UpdateAnimationState()
+    {
+        if (playerAnim == null) return;
+
+        // ппределяем направление по оси X
+        if (moveInput.x > 0)
+        {
+            playerAnim.SetDirection(PlayerDirection.Right);
+        }
+        else if (moveInput.x < 0)
+        {
+            playerAnim.SetDirection(PlayerDirection.Left);
         }
     }
 }
