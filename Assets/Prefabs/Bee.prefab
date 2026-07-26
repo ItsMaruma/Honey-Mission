@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 7666346660787564586}
   - component: {fileID: 5122033819874435336}
   - component: {fileID: 2990334473824039116}
+  - component: {fileID: 551273975631540913}
   m_Layer: 6
   m_Name: Bee
   m_TagString: Bee Mini
@@ -203,3 +204,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animator: {fileID: 5122033819874435336}
   spriteRenderer: {fileID: 4932893511560348519}
+--- !u!114 &551273975631540913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2394021282383419285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d9a4171c9adfca4e8e37021a07a3bdc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
