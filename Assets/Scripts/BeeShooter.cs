@@ -4,7 +4,7 @@ using UnityEngine;
 public class BeeShooter : MonoBehaviour
 {
     [Header("Настройки Стрельбы")]
-    [SerializeField] private float shootForce = 15f;
+    // [SerializeField] private float shootForce = 15f;
     [SerializeField] private float fireRate = 0.15f;
     [SerializeField] private Transform shootPoint;
 

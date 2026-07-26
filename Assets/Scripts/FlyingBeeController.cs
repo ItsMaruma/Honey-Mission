@@ -16,8 +16,6 @@ public class FlyingBeeController : MonoBehaviour
     private Rigidbody2D rb;
     private Vector2 moveInput;
 
-    private PlayerDirection currentDirection = PlayerDirection.Right;
-
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
