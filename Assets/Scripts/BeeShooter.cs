@@ -67,6 +67,7 @@ public class BeeShooter : MonoBehaviour
         // 3. ОТПУСТИЛИ ЛКМ — ВЫСТРЕЛ
         if (Input.GetMouseButtonUp(0) && isAiming)
         {
+            SoundManager.Instance.PlayTadam();
             HideDots();
             isAiming = false;
             nextFireTime = Time.time + fireRate;

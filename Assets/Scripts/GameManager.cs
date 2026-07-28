@@ -10,7 +10,6 @@ public class GameManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
         }
     }
 
@@ -20,5 +19,29 @@ public class GameManager : MonoBehaviour
     {
         isGameOver = true;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex); // рестартим уровень
+    }
+
+    public void Restart()
+    {
+        SoundManager.Instance.PlayClick();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void Play()
+    {
+        SoundManager.Instance.PlayClick();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+    }
+
+    public void Credits()
+    {
+        SoundManager.Instance.PlayClick();
+        SceneManager.LoadScene("Credits");
+    }
+
+    public void MainMenu()
+    {
+        SoundManager.Instance.PlayClick();
+        SceneManager.LoadScene("Menu");
     }
 }
