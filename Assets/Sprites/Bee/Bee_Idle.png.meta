@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 10
+  spritePixelsToUnits: 105
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -139,10 +139,10 @@ TextureImporter:
       name: Bee_Idle_0
       rect:
         serializedVersion: 2
-        x: 29
-        y: 226
-        width: 6
-        height: 10
+        x: 116
+        y: 904
+        width: 24
+        height: 40
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -160,10 +160,10 @@ TextureImporter:
       name: Bee_Idle_1
       rect:
         serializedVersion: 2
-        x: 93
-        y: 225
-        width: 6
-        height: 11
+        x: 372
+        y: 900
+        width: 24
+        height: 44
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,10 +181,10 @@ TextureImporter:
       name: Bee_Idle_2
       rect:
         serializedVersion: 2
-        x: 157
-        y: 225
-        width: 6
-        height: 9
+        x: 628
+        y: 900
+        width: 24
+        height: 36
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -202,10 +202,10 @@ TextureImporter:
       name: Bee_Idle_3
       rect:
         serializedVersion: 2
-        x: 221
-        y: 225
-        width: 6
-        height: 9
+        x: 884
+        y: 900
+        width: 24
+        height: 36
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -223,10 +223,10 @@ TextureImporter:
       name: Bee_Idle_4
       rect:
         serializedVersion: 2
-        x: 25
-        y: 162
-        width: 15
-        height: 10
+        x: 100
+        y: 648
+        width: 60
+        height: 40
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -244,10 +244,10 @@ TextureImporter:
       name: Bee_Idle_5
       rect:
         serializedVersion: 2
-        x: 89
-        y: 161
-        width: 15
-        height: 11
+        x: 356
+        y: 644
+        width: 60
+        height: 44
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -265,10 +265,10 @@ TextureImporter:
       name: Bee_Idle_6
       rect:
         serializedVersion: 2
-        x: 153
-        y: 160
-        width: 16
-        height: 10
+        x: 612
+        y: 640
+        width: 64
+        height: 40
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -286,10 +286,10 @@ TextureImporter:
       name: Bee_Idle_7
       rect:
         serializedVersion: 2
-        x: 217
-        y: 160
-        width: 15
-        height: 9
+        x: 868
+        y: 640
+        width: 60
+        height: 36
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -307,10 +307,10 @@ TextureImporter:
       name: Bee_Idle_8
       rect:
         serializedVersion: 2
-        x: 24
-        y: 98
-        width: 15
-        height: 10
+        x: 48
+        y: 352
+        width: 160
+        height: 120
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -328,10 +328,10 @@ TextureImporter:
       name: Bee_Idle_9
       rect:
         serializedVersion: 2
-        x: 88
-        y: 97
-        width: 15
-        height: 11
+        x: 304
+        y: 352
+        width: 160
+        height: 120
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -349,10 +349,10 @@ TextureImporter:
       name: Bee_Idle_10
       rect:
         serializedVersion: 2
-        x: 151
-        y: 96
-        width: 16
-        height: 10
+        x: 560
+        y: 352
+        width: 160
+        height: 120
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -370,10 +370,10 @@ TextureImporter:
       name: Bee_Idle_11
       rect:
         serializedVersion: 2
-        x: 216
-        y: 96
-        width: 15
-        height: 9
+        x: 816
+        y: 352
+        width: 160
+        height: 120
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -391,10 +391,10 @@ TextureImporter:
       name: Bee_Idle_12
       rect:
         serializedVersion: 2
-        x: 29
-        y: 33
-        width: 6
-        height: 11
+        x: 116
+        y: 132
+        width: 24
+        height: 44
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -412,10 +412,10 @@ TextureImporter:
       name: Bee_Idle_13
       rect:
         serializedVersion: 2
-        x: 93
-        y: 33
-        width: 6
-        height: 11
+        x: 372
+        y: 132
+        width: 24
+        height: 44
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -433,10 +433,10 @@ TextureImporter:
       name: Bee_Idle_14
       rect:
         serializedVersion: 2
-        x: 157
-        y: 33
-        width: 6
-        height: 10
+        x: 628
+        y: 132
+        width: 24
+        height: 40
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -454,10 +454,10 @@ TextureImporter:
       name: Bee_Idle_15
       rect:
         serializedVersion: 2
-        x: 221
-        y: 33
-        width: 6
-        height: 10
+        x: 884
+        y: 132
+        width: 24
+        height: 40
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

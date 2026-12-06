@@ -349,10 +349,10 @@ TextureImporter:
       name: Bee_Attack_10
       rect:
         serializedVersion: 2
-        x: 156
-        y: 91
-        width: 9
-        height: 15
+        x: 48
+        y: 48
+        width: 160
+        height: 160
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
