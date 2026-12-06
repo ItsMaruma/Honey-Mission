@@ -1,33 +1,43 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class SpawnSwarmOfBees : MonoBehaviour
-{   
+{
     [Header("Настройки Роя")]
-    [SerializeField] private GameObject minionBeePrefab; // Сюда перетащи префаб младшей пчелы
+    [SerializeField] private GameObject minionBeePrefab;
     [SerializeField] private float followSpeed = 6f;
 
     private void Start()
     {
-        SpawnSwarm(GameObject.FindGameObjectWithTag("Player").transform); // пока временно
+        if (minionBeePrefab == null || BeeData.Instance == null || BeeData.Instance.SwarmCount <= 0) return;
+
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player == null) return;
+
+        SpawnSwarm(player.transform);
     }
 
     public void SpawnSwarm(Transform target)
     {
-        Transform currentTarget = target; // Первая пчела следит за игроком
+        if (target == null || minionBeePrefab == null || BeeData.Instance == null) return;
 
-        for (int i = 0; i < BeeData.Instance.swarmCount; i++)
+        int count = BeeData.Instance.SwarmCount;
+        var spawnedBees = new List<GameObject>(count);
+        Transform currentTarget = target;
+
+        for (int i = 0; i < count; i++)
         {
             GameObject bee = Instantiate(minionBeePrefab, transform.position, Quaternion.identity);
-            BeeData.Instance.activeSwarm.Add(bee);
+            spawnedBees.Add(bee);
 
-            FollowBee followScript = bee.GetComponent<FollowBee>();
-            if (followScript != null)
+            if (bee.TryGetComponent(out FollowBee followScript))
             {
                 followScript.target = currentTarget;
                 followScript.followSpeed = followSpeed;
-                
-                currentTarget = bee.transform; 
+                currentTarget = bee.transform;
             }
         }
+
+        BeeData.Instance.RegisterSwarm(target, spawnedBees);
     }
 }

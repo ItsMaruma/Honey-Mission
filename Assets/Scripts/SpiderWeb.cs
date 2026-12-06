@@ -13,7 +13,7 @@ public class SpiderWeb : MonoBehaviour
 
         if (collision.CompareTag("Player"))
         {
-            GameManager.Instance.GameOver();
+            GameManager.Instance?.GameOver();
         }
     }
 }

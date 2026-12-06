@@ -1,21 +1,32 @@
-using UnityEngine;
 using TMPro;
+using UnityEngine;
+
 public class CountBees : MonoBehaviour
 {
     private TextMeshProUGUI textCount;
 
-    void Start()
+    private void Start()
     {
         textCount = GetComponentInChildren<TextMeshProUGUI>();
+
+        if (BeeData.Instance != null)
+        {
+            BeeData.Instance.OnSwarmCountChanged += UpdateBeeCount;
+            UpdateBeeCount(BeeData.Instance.SwarmCount);
+        }
     }
 
-    void Update()
+    private void OnDestroy()
     {
-        UpdateBeeCount(BeeData.Instance.swarmCount);
+        if (BeeData.Instance != null)
+        {
+            BeeData.Instance.OnSwarmCountChanged -= UpdateBeeCount;
+        }
     }
 
     public void UpdateBeeCount(int count)
     {
-        textCount.text = "Bees: " + count.ToString();
+        if (textCount == null) return;
+        textCount.text = "Bees: " + count;
     }
 }

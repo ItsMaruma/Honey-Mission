@@ -21,7 +21,7 @@ public class FlyingBeeController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         
         rb.gravityScale = 0f; // Выключаем гравитацию
-        rb.drag = linearDrag; // Задаем воздушное сопротивление
+        rb.linearDamping = linearDrag; // Задаем воздушное сопротивление
         rb.freezeRotation = true; // Запрещаем пчеле вращаться при ударах
     }
 
@@ -40,9 +40,9 @@ public class FlyingBeeController : MonoBehaviour
             rb.AddForce(moveInput.normalized * thrustForce);
         }
 
-        if (rb.velocity.magnitude > maxSpeed)
+        if (rb.linearVelocity.magnitude > maxSpeed)
         {
-            rb.velocity = rb.velocity.normalized * maxSpeed;
+            rb.linearVelocity = rb.linearVelocity.normalized * maxSpeed;
         }
     }
 
@@ -50,7 +50,7 @@ public class FlyingBeeController : MonoBehaviour
     {
         if (playerAnim == null) return;
 
-        // ппределяем направление по оси X
+        // Определяем направление по оси X
         if (moveInput.x > 0)
         {
             playerAnim.SetDirection(PlayerDirection.Right);

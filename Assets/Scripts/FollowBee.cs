@@ -23,7 +23,7 @@ public class FollowBee : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (target == null) return;
+        if (target == null || rb == null) return;
 
         Vector3 targetPosition = target.position + (Vector3)offset;
         Vector2 newPos = Vector2.Lerp(rb.position, targetPosition, Time.fixedDeltaTime * followSpeed);

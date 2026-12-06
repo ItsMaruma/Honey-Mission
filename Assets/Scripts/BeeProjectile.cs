@@ -11,6 +11,11 @@ public class BeeProjectile : MonoBehaviour
 
     public void Launch(Vector2 direction, float distance)
     {
+        if (TryGetComponent<Rigidbody2D>(out var rb))
+        {
+            rb.linearVelocity = Vector2.zero;
+        }
+
         isLaunched = true;
         startPosition = transform.position;
         maxFlyDistance = distance;
@@ -28,18 +33,25 @@ public class BeeProjectile : MonoBehaviour
         float traveledDistance = Vector3.Distance(startPosition, transform.position);
         if (traveledDistance >= maxFlyDistance)
         {
-            OnImpact(null); // Улетел слишком далеко
+            OnImpact(null);
         }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        if (ShouldIgnore(collision.gameObject) || collision.GetComponent<FinishCollider>() != null) return;
         OnImpact(collision.gameObject);
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        if (ShouldIgnore(collision.gameObject)) return;
         OnImpact(collision.gameObject);
+    }
+
+    private static bool ShouldIgnore(GameObject other)
+    {
+        return other.CompareTag("Player") || other.CompareTag("Bee Mini");
     }
 
     private void OnImpact(GameObject hitObject = null)
@@ -47,19 +59,17 @@ public class BeeProjectile : MonoBehaviour
         if (!isLaunched) return;
         isLaunched = false;
 
-        // Если врезались в камень — уничтожаем его СНАЧАЛА
         if (hitObject != null && hitObject.CompareTag("Rock"))
         {
             Destroy(hitObject);
         }
 
-        // Спавним эффект
         if (explosionEffectPrefab != null)
         {
-            Instantiate(explosionEffectPrefab, transform.position, Quaternion.identity);
+            GameObject effect = Instantiate(explosionEffectPrefab, transform.position, Quaternion.identity);
+            Destroy(effect, 1f);
         }
 
-        // Уничтожаем сам снаряд
         Destroy(gameObject);
     }
 }

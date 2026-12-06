@@ -10,6 +10,13 @@ public class SoundManager : MonoBehaviour
     private float musicVolume = 0.1f;
     private float sfxVolume = 1f;
 
+    [Header("SFX")]
+    public AudioClip clickSound;
+    public AudioClip tadamSound;
+
+    [Header("Music")]
+    public AudioClip backgroundMusic;
+
     private void Awake()
     {
         if (Instance == null)
@@ -23,20 +30,21 @@ public class SoundManager : MonoBehaviour
         }
     }
 
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
+        }
+    }
+
     private void Start()
     {
-        musicVolume = musicSource.volume;
-        sfxVolume = sfxSource.volume;
+        if (musicSource != null) musicVolume = musicSource.volume;
+        if (sfxSource != null) sfxVolume = sfxSource.volume;
 
         PlayMusic();
     }
-
-    [Header("SFX")]
-    public AudioClip clickSound;
-    public AudioClip tadamSound;
-
-    [Header("Music")]
-    public AudioClip backgroundMusic;
 
     public void PlayMusic()
     {
@@ -65,13 +73,13 @@ public class SoundManager : MonoBehaviour
 
     public void MuteAll()
     {
-        musicSource.volume = 0f;
-        sfxSource.volume = 0f;
+        if (musicSource != null) musicSource.volume = 0f;
+        if (sfxSource != null) sfxSource.volume = 0f;
     }
 
     public void UnmuteAll()
     {
-        musicSource.volume = musicVolume;
-        sfxSource.volume = sfxVolume;
+        if (musicSource != null) musicSource.volume = musicVolume;
+        if (sfxSource != null) sfxSource.volume = sfxVolume;
     }
 }

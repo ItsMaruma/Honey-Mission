@@ -6,14 +6,10 @@ public class BeeDeath : MonoBehaviour
 
     public void Die()
     {
-        if (!isDead)
-        {
-            isDead = true;
+        if (isDead) return;
 
-            BeeData.Instance.activeSwarm.Remove(gameObject);
-            BeeData.Instance.swarmCount--;
-
-            Destroy(gameObject); // Уничтожаем объект пчелы
-        }
+        isDead = true;
+        BeeData.Instance?.RemoveBee(gameObject);
+        Destroy(gameObject);
     }
 }

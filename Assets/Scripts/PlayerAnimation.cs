@@ -1,43 +1,25 @@
 using UnityEngine;
 
+public enum PlayerDirection
+{
+    Left,
+    Right,
+}
+
 public class PlayerAnimation : MonoBehaviour
 {
-    [SerializeField] private Animator animator;
     [SerializeField] private SpriteRenderer spriteRenderer;
-    
-    private PlayerState currentState;
-    private PlayerDirection currentDirection;
 
-    public void SetPlayerState(PlayerState newState)
-    {
-        if (currentState != newState)
-        {
-            currentState = newState;
-            UpdateAnimation();
-        }
-    }
+    private PlayerDirection currentDirection;
 
     public void SetDirection(PlayerDirection newDirection)
     {
-        if (currentDirection != newDirection)
-        {
-            currentDirection = newDirection;
-            PlayerDirectionRotate(currentDirection);
-        }
-    }
+        if (currentDirection == newDirection) return;
 
-    private void UpdateAnimation()
-    {
-        switch (currentState)
+        currentDirection = newDirection;
+        if (spriteRenderer != null)
         {
-            case PlayerState.Idle:
-                animator.SetInteger("state", 0);
-                break;
+            spriteRenderer.flipX = currentDirection == PlayerDirection.Left;
         }
-    }
-
-    private void PlayerDirectionRotate(PlayerDirection dir)
-    {
-        spriteRenderer.flipX = (dir == PlayerDirection.Left);
     }
 }

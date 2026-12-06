@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class BeeAnimations : MonoBehaviour
 {
-    [SerializeField] private Animator animator;
     [SerializeField] private SpriteRenderer spriteRenderer;
 
     private Vector3 lastPosition;
@@ -14,12 +13,12 @@ public class BeeAnimations : MonoBehaviour
 
     private void Update()
     {
-        // Считаем, куда и как быстро сдвинулся миньон за этот кадр
+        if (Time.deltaTime <= 0f || spriteRenderer == null) return;
+
         Vector3 velocity = (transform.position - lastPosition) / Time.deltaTime;
         lastPosition = transform.position;
 
-        // Поворачиваем спрайт туда, куда летит миньон по оси X
-        if (Mathf.Abs(velocity.x) > 0.05f && spriteRenderer != null)
+        if (Mathf.Abs(velocity.x) > 0.05f)
         {
             spriteRenderer.flipX = velocity.x < 0;
         }
