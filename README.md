@@ -2,6 +2,10 @@
 
 **[Play on itch.io](https://itsmaruma.itch.io/honey-mission)**
 
+<p align="center">
+  <img src="Screenshots/Cover.png" alt="Honey Mission" width="440"/>
+</p>
+
 > [!IMPORTANT]
 > **CREATED SOLO IN 36 HOURS FOR THE [DTJ36](https://itsmaruma.itch.io/honey-mission) GAME JAM!**
 >

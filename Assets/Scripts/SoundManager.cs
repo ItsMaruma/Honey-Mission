@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 
 public class SoundManager : MonoBehaviour
 {
@@ -34,6 +35,7 @@ public class SoundManager : MonoBehaviour
             Instance = this;
             DontDestroyOnLoad(gameObject);
             IsMuted = PlayerPrefs.GetInt(MutePrefKey, 0) == 1;
+            SceneManager.sceneLoaded += OnSceneLoaded;
         }
         else
         {
@@ -45,6 +47,7 @@ public class SoundManager : MonoBehaviour
     {
         if (Instance == this)
         {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
             Instance = null;
         }
     }
@@ -56,12 +59,21 @@ public class SoundManager : MonoBehaviour
 
         ApplyMuteState();
         PlayMusic();
+        UpdateMuteButtonLabel();
+    }
 
-        if (IsMuted)
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name == "Menu")
         {
-            TMP_Text muteLabel = GameObject.Find("Canvas/Button")?.GetComponentInChildren<TMP_Text>();
-            if (muteLabel != null) muteLabel.text = "Unmute";
+            UpdateMuteButtonLabel();
         }
+    }
+
+    private void UpdateMuteButtonLabel()
+    {
+        TMP_Text muteLabel = GameObject.Find("Canvas/Button")?.GetComponentInChildren<TMP_Text>();
+        if (muteLabel != null) muteLabel.text = IsMuted ? "Unmute" : "Mute";
     }
 
     private void OnApplicationFocus(bool hasFocus)

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class BeeShooter : MonoBehaviour
 {
@@ -57,6 +58,11 @@ public class BeeShooter : MonoBehaviour
 
         if (Input.GetMouseButtonDown(0) && Time.time >= nextFireTime)
         {
+            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            {
+                return;
+            }
+
             isAiming = true;
         }
 
@@ -85,7 +91,8 @@ public class BeeShooter : MonoBehaviour
         Vector3 mouseWorldPos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
         mouseWorldPos.z = 0f;
 
-        Vector3 direction = (mouseWorldPos - startPos).normalized;
+        Vector3 rawDir = mouseWorldPos - startPos;
+        Vector3 direction = rawDir.sqrMagnitude < 0.0001f ? Vector3.right : rawDir.normalized;
 
         float currentMaxDist = maxShootDistance;
         RaycastHit2D hit = Physics2D.Raycast(startPos, direction, maxShootDistance, wallLayer);
@@ -141,7 +148,8 @@ public class BeeShooter : MonoBehaviour
 
         Vector3 mouseWorldPos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
         mouseWorldPos.z = 0f;
-        Vector2 launchDirection = (mouseWorldPos - startPos).normalized;
+        Vector3 rawLaunchDir = mouseWorldPos - startPos;
+        Vector2 launchDirection = rawLaunchDir.sqrMagnitude < 0.0001f ? Vector2.right : ((Vector2)rawLaunchDir).normalized;
 
         if (!beeToShoot.TryGetComponent(out BeeProjectile projectile))
         {
