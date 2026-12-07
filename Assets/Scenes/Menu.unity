@@ -867,6 +867,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64f43bc5b568127469c651e217e8f45e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IntroSplash
+  brandFont: {fileID: 11400000, guid: dc36b3fdc14f47ebb36fd484a67e268a, type: 2}
 --- !u!1 &1098523399
 GameObject:
   m_ObjectHideFlags: 0

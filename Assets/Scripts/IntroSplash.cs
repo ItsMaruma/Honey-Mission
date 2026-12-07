@@ -12,6 +12,8 @@ public class IntroSplash : MonoBehaviour
 
     private static bool introPlayed;
 
+    [SerializeField] private TMP_FontAsset brandFont;
+
     private void Start()
     {
         if (introPlayed) return;
@@ -58,8 +60,12 @@ public class IntroSplash : MonoBehaviour
         txtRt.offsetMax = Vector2.zero;
 
         TextMeshProUGUI tmp = txtGo.GetComponent<TextMeshProUGUI>();
+        TMP_FontAsset font = brandFont != null
+            ? brandFont
+            : Resources.Load<TMP_FontAsset>("Fonts & Materials/Electronic Highway Sign SDF");
+        if (font != null) tmp.font = font;
         tmp.text = "ItsMaruma";
-        tmp.fontSize = 88f;
+        tmp.fontSize = 112f;
         tmp.fontStyle = FontStyles.Bold;
         tmp.alignment = TextAlignmentOptions.Center;
         tmp.color = new Color(1f, 0.824f, 0.353f, 1f);
