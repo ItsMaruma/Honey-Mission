@@ -27,7 +27,9 @@ public class SpawnSwarmOfBees : MonoBehaviour
 
         for (int i = 0; i < count; i++)
         {
-            GameObject bee = Instantiate(minionBeePrefab, transform.position, Quaternion.identity);
+            Vector3 spawnOffset = Random.insideUnitCircle * 0.25f;
+            Vector3 spawnPos = new Vector3(target.position.x, target.position.y, 0f) + spawnOffset;
+            GameObject bee = Instantiate(minionBeePrefab, spawnPos, Quaternion.identity);
             spawnedBees.Add(bee);
 
             if (bee.TryGetComponent(out FollowBee followScript))
