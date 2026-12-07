@@ -2,9 +2,12 @@
 
 **[Play on itch.io](https://itsmaruma.itch.io/honey-mission)**
 
-A 2D physics arcade-puzzle game built in Unity. Guide the Queen Bee and her swarm through mossy caverns, launch worker bees to shatter rock obstacles, avoid sticky spider webs, and bring the hive home.
+> [!IMPORTANT]
+> **CREATED SOLO IN 36 HOURS FOR THE [DTJ36](https://itsmaruma.itch.io/honey-mission) GAME JAM!**
+>
+> Built from scratch in 36 hours during a game jam, later upgraded to Unity 6 and polished for open-source release (unified hand-painted cave art, custom SFX, scene transitions, bugfixes, and cleaned-up scripts).
 
-> Originally created solo in 36 hours for **DTJ36**; upgraded to Unity 6 and polished for open-source release with unified hand-painted cave art, custom sound effects, scene transitions, bugfixes, and cleaned-up scripts.
+A 2D physics arcade-puzzle game built in Unity. Guide the Queen Bee and her swarm through mossy caverns, launch worker bees to shatter rock obstacles, avoid sticky spider webs, and bring the hive home.
 
 ## Screenshots
 
