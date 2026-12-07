@@ -67,7 +67,7 @@ public class BeeShooter : MonoBehaviour
 
         if (Input.GetMouseButtonUp(0) && isAiming)
         {
-            SoundManager.Instance?.PlayTadam();
+            SoundManager.Instance?.PlayShoot();
             HideDots();
             isAiming = false;
             nextFireTime = Time.time + fireRate;

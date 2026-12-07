@@ -4,6 +4,8 @@ using UnityEngine.EventSystems;
 
 public class SoundManager : MonoBehaviour
 {
+    private const string MutePrefKey = "AudioMuted";
+
     public static SoundManager Instance;
 
     public AudioSource musicSource;
@@ -16,7 +18,11 @@ public class SoundManager : MonoBehaviour
 
     [Header("SFX")]
     public AudioClip clickSound;
-    public AudioClip tadamSound;
+    public AudioClip shootSound;
+    public AudioClip rockBreakSound;
+    public AudioClip impactSound;
+    public AudioClip webHitSound;
+    public AudioClip winSound;
 
     [Header("Music")]
     public AudioClip backgroundMusic;
@@ -27,6 +33,7 @@ public class SoundManager : MonoBehaviour
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
+            IsMuted = PlayerPrefs.GetInt(MutePrefKey, 0) == 1;
         }
         else
         {
@@ -47,7 +54,24 @@ public class SoundManager : MonoBehaviour
         if (musicSource != null) musicVolume = musicSource.volume;
         if (sfxSource != null) sfxVolume = sfxSource.volume;
 
+        ApplyMuteState();
         PlayMusic();
+
+        if (IsMuted)
+        {
+            TMP_Text muteLabel = GameObject.Find("Canvas/Button")?.GetComponentInChildren<TMP_Text>();
+            if (muteLabel != null) muteLabel.text = "Unmute";
+        }
+    }
+
+    private void OnApplicationFocus(bool hasFocus)
+    {
+        AudioListener.pause = !hasFocus;
+    }
+
+    private void OnApplicationPause(bool pauseStatus)
+    {
+        AudioListener.pause = pauseStatus;
     }
 
     public void PlayMusic()
@@ -59,34 +83,40 @@ public class SoundManager : MonoBehaviour
         musicSource.Play();
     }
 
-    public void PlayClick()
-    {
-        PlaySfx(clickSound);
-    }
+    public void PlayClick() => PlaySfx(clickSound, 0.9f, 0.03f);
+    public void PlayShoot() => PlaySfx(shootSound, 0.85f, 0.07f);
+    public void PlayRockBreak() => PlaySfx(rockBreakSound, 0.95f, 0.08f);
+    public void PlayImpact() => PlaySfx(impactSound, 0.70f, 0.08f);
+    public void PlayWebHit() => PlaySfx(webHitSound, 0.85f, 0.06f);
+    public void PlayWin() => PlaySfx(winSound, 0.95f, 0f);
 
-    public void PlayTadam()
-    {
-        PlaySfx(tadamSound);
-    }
-
-    private void PlaySfx(AudioClip clip)
+    private void PlaySfx(AudioClip clip, float volumeScale = 1f, float pitchJitter = 0f)
     {
         if (sfxSource == null || clip == null) return;
-        sfxSource.PlayOneShot(clip);
+        sfxSource.pitch = pitchJitter > 0f ? 1f + Random.Range(-pitchJitter, pitchJitter) : 1f;
+        sfxSource.PlayOneShot(clip, volumeScale);
     }
 
     public void MuteAll()
     {
         IsMuted = true;
-        if (musicSource != null) musicSource.volume = 0f;
-        if (sfxSource != null) sfxSource.volume = 0f;
+        PlayerPrefs.SetInt(MutePrefKey, 1);
+        PlayerPrefs.Save();
+        ApplyMuteState();
     }
 
     public void UnmuteAll()
     {
         IsMuted = false;
-        if (musicSource != null) musicSource.volume = musicVolume;
-        if (sfxSource != null) sfxSource.volume = sfxVolume;
+        PlayerPrefs.SetInt(MutePrefKey, 0);
+        PlayerPrefs.Save();
+        ApplyMuteState();
+    }
+
+    private void ApplyMuteState()
+    {
+        if (musicSource != null) musicSource.volume = IsMuted ? 0f : musicVolume;
+        if (sfxSource != null) sfxSource.volume = IsMuted ? 0f : sfxVolume;
     }
 
     public void ToggleMute()

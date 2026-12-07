@@ -61,7 +61,12 @@ public class BeeProjectile : MonoBehaviour
 
         if (hitObject != null && hitObject.CompareTag("Rock"))
         {
+            SoundManager.Instance?.PlayRockBreak();
             Destroy(hitObject);
+        }
+        else if (hitObject != null)
+        {
+            SoundManager.Instance?.PlayImpact();
         }
 
         if (explosionEffectPrefab != null)

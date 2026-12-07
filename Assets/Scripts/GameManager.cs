@@ -23,6 +23,8 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
+        if (SceneTransition.IsTransitioning || IntroSplash.IsPlaying) return;
+
         string sceneName = SceneManager.GetActiveScene().name;
 
         if (Input.GetKeyDown(KeyCode.R) && sceneName != "Menu" && sceneName != "Credits")
@@ -37,34 +39,39 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        if (SceneTransition.IsTransitioning || IntroSplash.IsPlaying) return;
+        SceneTransition.LoadScene(SceneManager.GetActiveScene().buildIndex, 0.16f, 0.22f);
     }
 
     public void Restart()
     {
+        if (SceneTransition.IsTransitioning || IntroSplash.IsPlaying) return;
         SoundManager.Instance?.PlayClick();
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SceneTransition.LoadScene(SceneManager.GetActiveScene().buildIndex, 0.16f, 0.22f);
     }
 
     public void Play()
     {
+        if (SceneTransition.IsTransitioning || IntroSplash.IsPlaying) return;
         SoundManager.Instance?.PlayClick();
         int nextIndex = SceneManager.GetActiveScene().buildIndex + 1;
         if (nextIndex < SceneManager.sceneCountInBuildSettings)
         {
-            SceneManager.LoadScene(nextIndex);
+            SceneTransition.LoadScene(nextIndex, 0.28f, 0.32f);
         }
     }
 
     public void Credits()
     {
+        if (SceneTransition.IsTransitioning || IntroSplash.IsPlaying) return;
         SoundManager.Instance?.PlayClick();
-        SceneManager.LoadScene("Credits");
+        SceneTransition.LoadScene("Credits", 0.28f, 0.32f);
     }
 
     public void MainMenu()
     {
+        if (SceneTransition.IsTransitioning || IntroSplash.IsPlaying) return;
         SoundManager.Instance?.PlayClick();
-        SceneManager.LoadScene("Menu");
+        SceneTransition.LoadScene("Menu", 0.28f, 0.32f);
     }
 }

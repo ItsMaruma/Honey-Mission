@@ -199,7 +199,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2487167134828718361, guid: 93ca3b5a81173e840a597b83d9dcffe1, type: 3}
   m_PrefabInstance: {fileID: 980895266}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 980895267}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 87ffe14260547d84a9e6c184287a0cf4, type: 3}
@@ -845,8 +845,28 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 268369016673023994, guid: 93ca3b5a81173e840a597b83d9dcffe1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 980895268}
   m_SourcePrefab: {fileID: 100100000, guid: 93ca3b5a81173e840a597b83d9dcffe1, type: 3}
+--- !u!1 &980895267 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 268369016673023994, guid: 93ca3b5a81173e840a597b83d9dcffe1, type: 3}
+  m_PrefabInstance: {fileID: 980895266}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &980895268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 980895267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64f43bc5b568127469c651e217e8f45e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IntroSplash
 --- !u!1 &1098523399
 GameObject:
   m_ObjectHideFlags: 0
@@ -1075,7 +1095,11 @@ MonoBehaviour:
   musicSource: {fileID: 1098523401}
   sfxSource: {fileID: 1098523400}
   clickSound: {fileID: 8300000, guid: 11e2e2981c7667e4f978f6af983c1fef, type: 3}
-  tadamSound: {fileID: 8300000, guid: e201a2277817e554ca0574ecbf63a8dc, type: 3}
+  shootSound: {fileID: 8300000, guid: 0906ea18cd44ab4d38f6a35ec616e5ba, type: 3}
+  rockBreakSound: {fileID: 8300000, guid: 0dd89be5c0519ed1880c1bfb038bbe31, type: 3}
+  impactSound: {fileID: 8300000, guid: bcba8065b88d7ddf5948ed657512cfd4, type: 3}
+  webHitSound: {fileID: 8300000, guid: 77e36095f2d0c9f58a53ee9683c63e13, type: 3}
+  winSound: {fileID: 8300000, guid: 5f91e7950829436eb9eb96ef20f81c4d, type: 3}
   backgroundMusic: {fileID: 8300000, guid: 1c3e95121d873c449bd966833f9f264e, type: 3}
 --- !u!4 &1098523403
 Transform:
@@ -1229,6 +1253,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1311833596}
   m_CullTransparentMesh: 1
+--- !u!1 &1654005854
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1654005856}
+  - component: {fileID: 1654005855}
+  m_Layer: 0
+  m_Name: CaveFireflies
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1654005855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1654005854}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a43166890cb47d1a69f052143dee7e4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CaveFireflies
+  count: 14
+  areaHalfSize: {x: 7.2, y: 3.8}
+--- !u!4 &1654005856
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1654005854}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 10}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1797980252
 GameObject:
   m_ObjectHideFlags: 0
@@ -1831,3 +1901,4 @@ SceneRoots:
   - {fileID: 872148263}
   - {fileID: 980895266}
   - {fileID: 1098523403}
+  - {fileID: 1654005856}
